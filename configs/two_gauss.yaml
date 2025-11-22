@@ -1,0 +1,47 @@
+data:
+  centers_and_stds_p: [[[-1.0, -1.0], 1.0]]
+  rhos_p: [1.0]
+  centers_and_stds_q: [[[1.0, 1.0], 1.0]]
+  rhos_q: [1.0]
+  test_size: 10000
+
+fm_model:
+  hidden: [128, 128, 128]
+  h_k: 1.0
+  h_steps: 8
+  num_int_pts: 1
+  activation: softplus
+
+fm_training:
+  batch_size: 500
+  lr: 0.001
+  epochs: 100000
+  save_path: chkpts/two_gauss_FM.pt
+  log_freq: 10000
+  wandb:
+    project: Flow_DRE
+    name: two_gauss_FM
+
+traj:
+  ode_solver: dopri5
+  rtol: 0.00001
+  atol: 0.00001
+
+dre_model:
+  hidden: [64, 64]
+  activation: softplus
+
+dre_training:
+  lr: 0.001
+  batch_size: 500
+  epochs: 5000
+  cosine_warmup: 0
+  save_path: chkpts/two_gauss_DRE.pt
+  weight_decay: 0.0
+  log_freq: 100
+  eval_freq: 500
+  clip_grad: 1.0
+  int_method: 'rk4'
+  wandb:
+    project: Flow_DRE
+    name: two_gauss_DRE
